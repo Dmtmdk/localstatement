@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+<title>LocalStatement: bank statement PDF to CSV, without uploading it</title>
+<meta name="description" content="Convert PDF bank and credit card statements to QuickBooks, Xero or Excel CSV right in your browser. Your statement never leaves your computer. Totals are checked against the statement balance.">
+<style>
+:root{--ink:#14213d;--mut:#5b6577;--acc:#0f766e;--bg:#f7f8fa;--card:#fff;--line:#e3e6eb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--acc)}nav a{margin-left:18px;color:var(--mut);text-decoration:none}
+.hero{padding:40px 0 20px}.hero h1{font-size:40px;line-height:1.15;margin:0 0 12px}.hero p{font-size:19px;color:var(--mut);max-width:700px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.badges span{background:#e6f4f1;color:var(--acc);padding:5px 11px;border-radius:99px;font-size:14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+#drop{display:block;border:2px dashed #b8c2cc;border-radius:12px;padding:34px;text-align:center;cursor:pointer;background:#fbfcfd}#drop.over{border-color:var(--acc);background:#eefaf7}
+.opts{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;color:var(--mut);font-size:15px}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
+button:disabled{background:#c5ccd3;cursor:not-allowed}.btn.alt{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+#status div{margin:6px 0}.ok{color:#15803d;font-weight:600}.bad{color:#b91c1c;font-weight:600}.warn{color:#a16207}
+#table{max-height:420px;overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.r{text-align:right}.neg{color:#b91c1c}thead th{position:sticky;top:0;background:#fff}
+#downloads{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.price{font-size:34px;font-weight:800}.price small{font-size:15px;color:var(--mut);font-weight:500}
+.plan ul{padding-left:18px;color:var(--mut)}.plan.hl{border:2px solid var(--acc)}h2{font-size:28px;margin:40px 0 8px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+footer{color:var(--mut);font-size:14px;padding:30px 0 50px}input[type=text]{padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;width:240px}
+</style></head><body>
+<div class="wrap">
+<header><div class="logo">Local<span>Statement</span></div><nav><a href="#tool">Convert</a><a href="#pricing">Pricing</a><a href="#done-for-you">Done for you</a><a href="#faq">FAQ</a></nav></header>
+<section class="hero">
+<h1>Bank statement PDF → QuickBooks CSV.<br>Your statement never leaves your computer.</h1>
+<p>Drop in a PDF bank or credit card statement and get a clean Date / Description / Amount file you can import into QuickBooks Online, Xero or Excel. All the work happens in your browser. Nothing gets uploaded, and there's no account to make.</p>
+<div class="badges"><span>✓ No upload, 100% in-browser</span><span>✓ Checks totals against opening and closing balance</span><span>✓ Fixes debit/credit signs from the running balance</span><span>✓ Adds the year to MM/DD dates</span></div>
+</section>
+<section class="card" id="tool">
+<label id="drop" for="file"><b>Drop a PDF statement here</b> or click to choose<br><small style="color:var(--mut)">No statement handy? <a href="sample-statement.pdf" download>Try our sample PDF</a>. Text-based PDFs downloaded from online banking work best. Scanned paper? See <a href="#done-for-you">done for you</a>.</small></label>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div class="opts"><label><input type="checkbox" id="dmy"> Dates are day/month (UK/EU/AU)</label><label><input type="checkbox" id="invert"> Flip signs (credit card: charges as negative)</label>
+<label>Date format <select id="datefmt"><option value="mdy">MM/DD/YYYY</option><option value="dmy">DD/MM/YYYY</option><option value="iso">YYYY-MM-DD</option></select></label></div>
+<div id="status" aria-live="polite"></div><div id="table"></div>
+<div id="downloads" hidden><button data-fmt="qbo">Download QuickBooks CSV</button><button data-fmt="full">Full CSV (with balance)</button><button data-fmt="xero" class="pro-only">Xero CSV (Pro)</button><button data-fmt="qif" class="pro-only">QIF (Pro)</button></div>
+<p id="pro-state" style="color:var(--mut);font-size:14px;margin-top:14px"></p>
+<p style="font-size:14px"><input type="text" id="key" placeholder="LS1-…"> <button id="unlock" class="btn alt" style="padding:8px 12px">Unlock Pro</button> <span id="key-msg"></span></p>
+</section>
+<h2 id="pricing">Pricing</h2>
+<div class="grid">
+<div class="card plan"><h3>Free</h3><div class="price">$0</div><ul><li>One statement at a time</li><li>QuickBooks 3-column CSV and full CSV</li><li>Balance check and sign fixing</li><li>Nothing uploaded, no signup</li></ul><a class="btn alt" href="#tool">Convert a statement</a></div>
+<div class="card plan hl"><h3>Pro, lifetime</h3><div class="price">$29 <small>one time, no subscription</small></div><ul><li>Drop a whole year of statements at once</li><li>Merges them into one file and removes duplicates</li><li>Xero CSV and QIF exports</li><li>Use it on all your clients' files</li><li>Free updates as we add bank layouts</li></ul>
+<a class="btn" href="mailto:kennedydamar@gmail.com?subject=LocalStatement%20Pro%20order&body=Hi%2C%20I'd%20like%20LocalStatement%20Pro%20(%2429%20one-time).%20Please%20send%20me%20a%20payment%20link%20and%20my%20license%20key.">Order Pro by email</a>
+<p style="font-size:13px;color:var(--mut)">Card checkout is opening soon. For now, email us and we'll reply with a secure payment link and your key, usually the same day.</p></div>
+<div class="card plan" id="done-for-you"><h3>Done for you</h3><div class="price">$25 <small>per account, up to 12 statements</small></div><ul><li>Scanned, photographed or unusual statements</li><li>Multi-card statements that QuickBooks rejects</li><li>Back-year cleanups and catch-ups</li><li>Returned as QBO/Xero CSV with a reconciliation sheet, within 48 hours</li></ul>
+<a class="btn alt" href="mailto:kennedydamar@gmail.com?subject=LocalStatement%20done-for-you%20quote&body=Bank%2Fcard%3A%0AHow%20many%20statements%3A%0AScanned%20or%20downloaded%20PDFs%3A%0AImport%20target%20(QBO%2FXero%2FExcel)%3A%0A">Get a quote</a>
+<p style="font-size:13px;color:var(--mut)">Tell us what you have first. Please don't email statements until we've agreed on how you'll send them securely.</p></div>
+</div>
+<h2 id="faq">FAQ</h2>
+<details><summary>Is my bank data really not uploaded?</summary>Yes. The PDF is read by JavaScript running in your browser tab (Mozilla's open-source pdf.js). The page has no server code and doesn't send your file anywhere. You can turn off your Wi-Fi after the page loads and it still works.</details>
+<details><summary>Which banks does it work with?</summary>Any statement whose PDF has real text (most downloaded from online banking do), laid out as rows with a date, a description and an amount, whether that's one amount column or separate debit and credit columns, with or without a running balance. The balance check tells you straight away if a row was missed.</details>
+<details><summary>Does it work on scanned PDFs?</summary>Not in the browser yet, because a scan has no text layer. Use the done-for-you service and we'll convert and reconcile it for you.</details>
+<details><summary>How do I import into QuickBooks Online?</summary>Banking → Upload transactions → pick the CSV → choose the 3-column layout (Date, Description, Amount) → set the date format to match the one you picked here.</details>
+<details><summary>Why one-time pricing?</summary>Most converters charge every month by the page. LocalStatement runs on your computer, so we don't pay per page either, and we pass that saving on to you.</details>
+<footer>LocalStatement · made by Damar Kennedy · <a href="mailto:kennedydamar@gmail.com">kennedydamar@gmail.com</a><br>Always double-check imported transactions against your statement. LocalStatement isn't affiliated with Intuit or Xero.</footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body></html>
