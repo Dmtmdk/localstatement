@@ -1,7 +1,7 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractItems, parseStatement, toCSV, mergeDedupe } from './parser.js';
 import { PRO_PUB_JWK } from './keys.js';
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href;
 const $ = s => document.querySelector(s);
 let results = []; // [{name, r}]
 const isPro = () => localStorage.getItem('ls_pro') === '1';
@@ -72,4 +72,5 @@ dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
 dz.ondragleave = () => dz.classList.remove('over');
 dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); handle(e.dataTransfer.files); };
 ['#dmy', '#invert'].forEach(s => $(s).onchange = () => { const f = $('#file').files; if (f.length) handle(f); });
+if (document.documentElement.dataset.dmy === '1') { $('#dmy').checked = true; $('#datefmt').value = 'dmy'; }
 refreshPro();

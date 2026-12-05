@@ -1,29 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
-<title>LocalStatement: bank statement PDF to CSV, without uploading it</title>
-<meta name="description" content="Convert PDF bank and credit card statements to QuickBooks, Xero or Excel CSV right in your browser. Your statement never leaves your computer. Totals are checked against the statement balance.">
-<style>
-:root{--ink:#14213d;--mut:#5b6577;--acc:#0f766e;--bg:#f7f8fa;--card:#fff;--line:#e3e6eb}
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:1000px;margin:auto;padding:0 20px}header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:20px}.logo span{color:var(--acc)}nav a{margin-left:18px;color:var(--mut);text-decoration:none}
-.hero{padding:40px 0 20px}.hero h1{font-size:40px;line-height:1.15;margin:0 0 12px}.hero p{font-size:19px;color:var(--mut);max-width:700px}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.badges span{background:#e6f4f1;color:var(--acc);padding:5px 11px;border-radius:99px;font-size:14px;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
-#drop{display:block;border:2px dashed #b8c2cc;border-radius:12px;padding:34px;text-align:center;cursor:pointer;background:#fbfcfd}#drop.over{border-color:var(--acc);background:#eefaf7}
-.opts{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;color:var(--mut);font-size:15px}
-button,.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
-button:disabled{background:#c5ccd3;cursor:not-allowed}.btn.alt{background:#fff;color:var(--acc);border:2px solid var(--acc)}
-#status div{margin:6px 0}.ok{color:#15803d;font-weight:600}.bad{color:#b91c1c;font-weight:600}.warn{color:#a16207}
-#table{max-height:420px;overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.r{text-align:right}.neg{color:#b91c1c}thead th{position:sticky;top:0;background:#fff}
-#downloads{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.price{font-size:34px;font-weight:800}.price small{font-size:15px;color:var(--mut);font-weight:500}
-.plan ul{padding-left:18px;color:var(--mut)}.plan.hl{border:2px solid var(--acc)}h2{font-size:28px;margin:40px 0 8px}
-details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
-footer{color:var(--mut);font-size:14px;padding:30px 0 50px}input[type=text]{padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;width:240px}
-</style></head><body>
+<title>LocalStatement: Bank Statement PDF to CSV, No Upload</title>
+<meta name="description" content="Convert PDF bank and card statements to QuickBooks, Xero or Excel CSV in your browser. Nothing is uploaded; totals are checked against your balances.">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://dmtmdk.github.io/localstatement/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LocalStatement"><meta property="og:title" content="LocalStatement: Bank Statement PDF to CSV, No Upload"><meta property="og:description" content="Convert PDF bank and card statements to QuickBooks, Xero or Excel CSV in your browser. Nothing is uploaded; totals are checked against your balances."><meta property="og:url" content="https://dmtmdk.github.io/localstatement/"><meta property="og:image" content="https://dmtmdk.github.io/localstatement/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LocalStatement: Bank Statement PDF to CSV, No Upload"><meta name="twitter:description" content="Convert PDF bank and card statements to QuickBooks, Xero or Excel CSV in your browser. Nothing is uploaded; totals are checked against your balances."><meta name="twitter:image" content="https://dmtmdk.github.io/localstatement/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LocalStatement","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","url":"https://dmtmdk.github.io/localstatement/","description":"Convert PDF bank and card statements to QuickBooks, Xero or Excel CSV in your browser. Nothing is uploaded; totals are checked against your balances.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro lifetime","price":"29","priceCurrency":"USD","url":"https://kennedydam.gumroad.com/l/biqtvl"}]}</script>
+</head><body>
 <div class="wrap">
-<header><div class="logo">Local<span>Statement</span></div><nav><a href="#tool">Convert</a><a href="#pricing">Pricing</a><a href="#done-for-you">Done for you</a><a href="#faq">FAQ</a></nav></header>
+<header><div class="logo">Local<span>Statement</span></div><nav><a href="#tool">Convert</a><a href="convert/">Banks</a><a href="#pricing">Pricing</a><a href="#done-for-you">Done for you</a><a href="#faq">FAQ</a></nav></header>
 <section class="hero">
 <h1>Bank statement PDF → QuickBooks CSV.<br>Your statement never leaves your computer.</h1>
 <p>Drop in a PDF bank or credit card statement and get a clean Date / Description / Amount file you can import into QuickBooks Online, Xero or Excel. All the work happens in your browser. Nothing gets uploaded, and there's no account to make.</p>
@@ -49,6 +35,9 @@ footer{color:var(--mut);font-size:14px;padding:30px 0 50px}input[type=text]{padd
 <a class="btn alt" href="https://kennedydam.gumroad.com/l/ynrpi" target="_blank" rel="noopener">Order — $25</a> <a style="margin-left:12px" href="mailto:kennedydamar@gmail.com?subject=LocalStatement%20done-for-you%20quote&body=Bank%2Fcard%3A%0AHow%20many%20statements%3A%0AScanned%20or%20downloaded%20PDFs%3A%0AImport%20target%20(QBO%2FXero%2FExcel)%3A%0A">or ask a question first</a>
 <p style="font-size:13px;color:var(--mut)">Tell us what you have first. Please don't email statements until we've agreed on how you'll send them securely.</p></div>
 </div>
+<h2 id="banks">Supported banks and cards: statement guides</h2>
+<p>LocalStatement works with text-based PDF statements from any bank. These guides explain where to find each bank's PDFs and what to expect. They are not a list of verified layouts, so if a statement does not convert, <a href="mailto:kennedydamar@gmail.com?subject=LocalStatement%20statement%20problem">tell us</a>.</p>
+<p class="links"><a href="convert/chase-statement-pdf-to-csv/">Chase</a> · <a href="convert/bank-of-america-statement-pdf-to-csv/">Bank of America</a> · <a href="convert/wells-fargo-statement-pdf-to-csv/">Wells Fargo</a> · <a href="convert/citi-statement-pdf-to-csv/">Citi</a> · <a href="convert/capital-one-statement-pdf-to-csv/">Capital One</a> · <a href="convert/us-bank-statement-pdf-to-csv/">U.S. Bank</a> · <a href="convert/pnc-statement-pdf-to-csv/">PNC</a> · <a href="convert/truist-statement-pdf-to-csv/">Truist</a> · <a href="convert/td-bank-statement-pdf-to-csv/">TD Bank</a> · <a href="convert/american-express-statement-pdf-to-csv/">American Express</a> · <a href="convert/discover-statement-pdf-to-csv/">Discover</a> · <a href="convert/navy-federal-statement-pdf-to-csv/">Navy Federal Credit Union</a> · <a href="convert/citizens-statement-pdf-to-csv/">Citizens</a> · <a href="convert/fifth-third-statement-pdf-to-csv/">Fifth Third Bank</a> · <a href="convert/regions-statement-pdf-to-csv/">Regions Bank</a> · <a href="convert/barclays-statement-pdf-to-csv/">Barclays</a> · <a href="convert/hsbc-uk-statement-pdf-to-csv/">HSBC UK</a> · <a href="convert/lloyds-statement-pdf-to-csv/">Lloyds Bank</a> · <a href="convert/natwest-statement-pdf-to-csv/">NatWest</a> · <a href="convert/rbc-statement-pdf-to-csv/">RBC Royal Bank</a> · <a href="convert/td-canada-trust-statement-pdf-to-csv/">TD Canada Trust</a> · <a href="convert/scotiabank-statement-pdf-to-csv/">Scotiabank</a> · <a href="convert/bmo-statement-pdf-to-csv/">BMO</a> · <a href="convert/commonwealth-bank-statement-pdf-to-csv/">Commonwealth Bank (CommBank)</a> · <a href="convert/anz-statement-pdf-to-csv/">ANZ</a> · <a href="convert/westpac-statement-pdf-to-csv/">Westpac</a> · <a href="convert/nab-statement-pdf-to-csv/">NAB</a> · <a href="convert/">All banks</a></p>
 <h2 id="faq">FAQ</h2>
 <details><summary>Is my bank data really not uploaded?</summary>Yes. The PDF is read by JavaScript running in your browser tab (Mozilla's open-source pdf.js). The page has no server code and doesn't send your file anywhere. You can turn off your Wi-Fi after the page loads and it still works.</details>
 <details><summary>Which banks does it work with?</summary>Any statement whose PDF has real text (most downloaded from online banking do), laid out as rows with a date, a description and an amount, whether that's one amount column or separate debit and credit columns, with or without a running balance. The balance check tells you straight away if a row was missed.</details>

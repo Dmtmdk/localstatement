@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dmtmdk.github.io/localstatement/sitemap.xml
